@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta Tag Forge — Generate Perfect HTML Meta Tags</title>
+<meta name="description" content="Free meta tag generator. Create Open Graph, Twitter Card, SEO meta tags instantly. No tracking, no ads, works offline.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:#0f1117;color:#e4e4e7;min-height:100vh}
+header{text-align:center;padding:2rem 1rem 1rem}
+header h1{font-size:1.8rem;background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+header p{color:#71717a;margin-top:.5rem;font-size:.9rem}
+.container{max-width:900px;margin:0 auto;padding:0 1rem 2rem}
+.tab-bar{display:flex;gap:.5rem;margin-bottom:1.5rem;overflow-x:auto;padding-bottom:.5rem}
+.tab{padding:.5rem 1rem;border:1px solid #27272a;border-radius:6px;background:#18181b;color:#a1a1aa;cursor:pointer;white-space:nowrap;font-size:.85rem;transition:all .2s}
+.tab:hover{border-color:#3f3f46;color:#e4e4e7}
+.tab.active{background:#27272a;color:#fff;border-color:#60a5fa}
+.panel{display:none}.panel.active{display:block}
+.form-grid{display:grid;gap:1rem}
+.field{display:flex;flex-direction:column;gap:.3rem}
+.field label{font-size:.8rem;color:#a1a1aa;font-weight:500}
+.field input,.field textarea,.field select{background:#18181b;border:1px solid #27272a;border-radius:6px;padding:.6rem .8rem;color:#e4e4e7;font-size:.9rem;font-family:inherit;outline:none;transition:border-color .2s}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#60a5fa}
+.field textarea{resize:vertical;min-height:60px}
+.field .hint{font-size:.75rem;color:#52525b}
+.field .count{font-size:.75rem;color:#52525b;align-self:flex-end;margin-top:-.2rem}
+.field .count.warn{color:#f59e0b}.field .count.over{color:#ef4444}
+.preview-section{margin-top:1.5rem;padding:1rem;background:#18181b;border:1px solid #27272a;border-radius:8px}
+.preview-section h3{font-size:.9rem;color:#a1a1aa;margin-bottom:.8rem}
+.preview-cards{display:grid;gap:1rem}
+.og-card{border:1px solid #27272a;border-radius:8px;overflow:hidden;background:#1c1c22}
+.og-card .og-img{height:120px;background:#27272a;display:flex;align-items:center;justify-content:center;color:#52525b;font-size:.8rem}
+.og-card .og-body{padding:.8rem}
+.og-card .og-domain{font-size:.7rem;color:#71717a;margin-bottom:.3rem}
+.og-card .og-title{font-size:.9rem;font-weight:600;color:#e4e4e7;margin-bottom:.2rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.og-card .og-desc{font-size:.75rem;color:#a1a1aa;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.twitter-card{border:1px solid #27272a;border-radius:8px;overflow:hidden;background:#1c1c22}
+.twitter-card .tw-img{height:100px;background:#27272a;display:flex;align-items:center;justify-content:center;color:#52525b;font-size:.8rem}
+.twitter-card .tw-body{padding:.7rem}
+.twitter-card .tw-title{font-size:.85rem;font-weight:600;color:#e4e4e7;margin-bottom:.15rem}
+.twitter-card .tw-handle{font-size:.7rem;color:#71717a;margin-bottom:.2rem}
+.twitter-card .tw-desc{font-size:.75rem;color:#a1a1aa;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.output-section{margin-top:1.5rem}
+.output-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+.output-header h3{font-size:.9rem;color:#a1a1aa}
+.output-header button{padding:.3rem .8rem;background:#27272a;border:1px solid #3f3f46;border-radius:4px;color:#a1a1aa;cursor:pointer;font-size:.8rem;transition:all .2s}
+.output-header button:hover{color:#fff;border-color:#60a5fa}
+.output-box{background:#0a0a0f;border:1px solid #27272a;border-radius:6px;padding:1rem;font-family:'SF Mono',Monaco,'Cascadia Code',monospace;font-size:.8rem;color:#7dd3fc;line-height:1.6;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+.export-bar{margin-top:1rem;display:flex;gap:.5rem;flex-wrap:wrap}
+.export-bar button{padding:.4rem .8rem;background:#27272a;border:1px solid #3f3f46;border-radius:4px;color:#a1a1aa;cursor:pointer;font-size:.8rem;transition:all .2s}
+.export-bar button:hover{color:#fff;border-color:#60a5fa}
+footer{text-align:center;padding:2rem 1rem;color:#3f3f46;font-size:.75rem}
+</style>
+</head>
+<body>
+<header>
+<h1>Meta Tag Forge</h1>
+<p>Generate perfect SEO, Open Graph & Twitter meta tags. No tracking, works offline.</p>
+</header>
+<div class="container">
+<div class="tab-bar">
+<div class="tab active" data-tab="basic">Basic SEO</div>
+<div class="tab" data-tab="og">Open Graph</div>
+<div class="tab" data-tab="twitter">Twitter Card</div>
+<div class="tab" data-tab="technical">Technical</div>
+<div class="tab" data-tab="preview">Preview</div>
+</div>
+
+<div class="panel active" id="panel-basic">
+<div class="form-grid">
+<div class="field">
+<label>Page Title</label>
+<input type="text" id="title" placeholder="My Awesome Page" maxlength="70" oninput="update()">
+<span class="count" id="title-count">0/60 recommended</span>
+<span class="hint">Recommended: 50-60 characters for SERP</span>
+</div>
+<div class="field">
+<label>Description</label>
+<textarea id="description" placeholder="A brief description of your page..." maxlength="300" oninput="update()"></textarea>
+<span class="count" id="desc-count">0/155 recommended</span>
+<span class="hint">Recommended: 120-155 characters for SERP</span>
+</div>
+<div class="row">
+<div class="field">
+<label>Canonical URL</label>
+<input type="url" id="canonical" placeholder="https://example.com/page" oninput="update()">
+</div>
+<div class="field">
+<label>Language</label>
+<select id="lang" onchange="update()">
+<option value="en">English</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="pt">Portuguese</option><option value="ja">Japanese</option><option value="zh">Chinese</option><option value="ko">Korean</option><option value="ru">Russian</option><option value="ar">Arabic</option><option value="hi">Hindi</option><option value="it">Italian</option><option value="nl">Dutch</option><option value="pl">Polish</option><option value="tr">Turkish</option>
+</select>
+</div>
+</div>
+<div class="row">
+<div class="field">
+<label>Robots</label>
+<select id="robots" onchange="update()">
+<option value="index, follow">index, follow (default)</option>
+<option value="noindex, follow">noindex, follow</option>
+<option value="index, nofollow">index, nofollow</option>
+<option value="noindex, nofollow">noindex, nofollow</option>
+</select>
+</div>
+<div class="field">
+<label>Author</label>
+<input type="text" id="author" placeholder="John Doe" oninput="update()">
+</div>
+</div>
+<div class="field">
+<label>Keywords (comma separated)</label>
+<input type="text" id="keywords" placeholder="keyword1, keyword2, keyword3" oninput="update()">
+<span class="hint">Google mostly ignores these, but some search engines use them</span>
+</div>
+</div>
+</div>
+
+<div class="panel" id="panel-og">
+<div class="form-grid">
+<div class="field">
+<label>og:type</label>
+<select id="og_type" onchange="update()">
+<option value="website">website</option><option value="article">article</option><option value="profile">profile</option><option value="book">book</option><option value="music.song">music.song</option><option value="video.movie">video.movie</option>
+</select>
+</div>
+<div class="field">
+<label>og:title (leave blank to use page title)</label>
+<input type="text" id="og_title" placeholder="Defaults to page title" oninput="update()">
+</div>
+<div class="field">
+<label>og:description (leave blank to use meta description)</label>
+<textarea id="og_description" placeholder="Defaults to meta description" oninput="update()"></textarea>
+</div>
+<div class="field">
+<label>og:url</label>
+<input type="url" id="og_url" placeholder="https://example.com/page" oninput="update()">
+</div>
+<div class="field">
+<label>og:image</label>
+<input type="url" id="og_image" placeholder="https://example.com/image.jpg (1200x630 recommended)" oninput="update()">
+<span class="hint">Recommended: 1200×630px, max 5MB</span>
+</div>
+<div class="row">
+<div class="field">
+<label>og:image:width</label>
+<input type="text" id="og_img_width" placeholder="1200" oninput="update()">
+</div>
+<div class="field">
+<label>og:image:height</label>
+<input type="text" id="og_img_height" placeholder="630" oninput="update()">
+</div>
+</div>
+<div class="row">
+<div class="field">
+<label>og:site_name</label>
+<input type="text" id="og_site_name" placeholder="My Site" oninput="update()">
+</div>
+<div class="field">
+<label>og:locale</label>
+<select id="og_locale" onchange="update()">
+<option value="en_US">en_US</option><option value="en_GB">en_GB</option><option value="es_ES">es_ES</option><option value="fr_FR">fr_FR</option><option value="de_DE">de_DE</option><option value="ja_JP">ja_JP</option><option value="zh_CN">zh_CN</option><option value="pt_BR">pt_BR</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+
+<div class="panel" id="panel-twitter">
+<div class="form-grid">
+<div class="field">
+<label>twitter:card</label>
+<select id="tw_card" onchange="update()">
+<option value="summary_large_image">summary_large_image</option>
+<option value="summary">summary</option>
+<option value="app">app</option>
+<option value="player">player</option>
+</select>
+<span class="hint">summary_large_image gives the big image preview</span>
+</div>
+<div class="field">
+<label>twitter:title (leave blank to use page title)</label>
+<input type="text" id="tw_title" placeholder="Defaults to page title" oninput="update()">
+</div>
+<div class="field">
+<label>twitter:description (leave blank to use meta description)</label>
+<textarea id="tw_description" placeholder="Defaults to meta description" oninput="update()"></textarea>
+</div>
+<div class="field">
+<label>twitter:image</label>
+<input type="url" id="tw_image" placeholder="https://example.com/image.jpg" oninput="update()">
+</div>
+<div class="field">
+<label>twitter:site (@handle)</label>
+<input type="text" id="tw_site" placeholder="@yoursite" oninput="update()">
+</div>
+<div class="field">
+<label>twitter:creator (@handle)</label>
+<input type="text" id="tw_creator" placeholder="@author" oninput="update()">
+</div>
+</div>
+</div>
+
+<div class="panel" id="panel-technical">
+<div class="form-grid">
+<div class="field">
+<label>Viewport</label>
+<input type="text" id="viewport" value="width=device-width, initial-scale=1.0" oninput="update()">
+</div>
+<div class="field">
+<label>charset</label>
+<select id="charset" onchange="update()">
+<option value="UTF-8" selected>UTF-8</option><option value="ISO-8859-1">ISO-8859-1</option><option value="UTF-16">UTF-16</option>
+</select>
+</div>
+<div class="row">
+<div class="field">
+<label>theme-color</label>
+<input type="color" id="theme_color" value="#0f1117" oninput="update()">
+<span class="hint">Browser UI color (mobile)</span>
+</div>
+<div class="field">
+<label>background-color</label>
+<input type="color" id="bg_color" value="#0f1117" oninput="update()">
+<span class="hint">PWA splash screen color</span>
+</div>
+</div>
+<div class="field">
+<label>favicon (URL)</label>
+<input type="url" id="favicon" placeholder="https://example.com/favicon.ico" oninput="update()">
+</div>
+<div class="field">
+<label>apple-touch-icon (URL)</label>
+<input type="url" id="apple_icon" placeholder="https://example.com/apple-touch-icon.png" oninput="update()">
+</div>
+<div class="row">
+<div class="field">
+<label>Content Security Policy</label>
+<select id="csp" onchange="update()">
+<option value="">None</option>
+<option value="basic">Basic (self only)</option>
+<option value="strict">Strict</option>
+</select>
+</div>
+<div class="field">
+<label>X-UA-Compatible</label>
+<select id="xua" onchange="update()">
+<option value="">None</option>
+<option value="IE=edge">IE=edge</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+
+<div class="panel" id="panel-preview">
+<div class="preview-section">
+<h3>Google SERP Preview</h3>
+<div style="margin-top:.8rem;padding:1rem;background:#fff;border-radius:8px;color:#1a0dab;font-family:Arial,sans-serif">
+<div style="font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" id="serp-title">Page Title</div>
+<div style="font-size:13px;color:#006621;margin:.2rem 0" id="serp-url">https://example.com</div>
+<div style="font-size:13px;color:#545454;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden" id="serp-desc">Page description will appear here...</div>
+</div>
+</div>
+<div class="preview-section" style="margin-top:1rem">
+<h3>Open Graph Preview (Facebook / LinkedIn)</h3>
+<div class="preview-cards" style="margin-top:.8rem">
+<div class="og-card">
+<div class="og-img" id="og-preview-img">No image set</div>
+<div class="og-body">
+<div class="og-domain" id="og-preview-domain">example.com</div>
+<div class="og-title" id="og-preview-title">Page Title</div>
+<div class="og-desc" id="og-preview-desc">Page description</div>
+</div>
+</div>
+</div>
+</div>
+<div class="preview-section" style="margin-top:1rem">
+<h3>Twitter Card Preview</h3>
+<div class="twitter-card" style="margin-top:.8rem">
+<div class="tw-img" id="tw-preview-img">No image set</div>
+<div class="tw-body">
+<div class="tw-handle" id="tw-preview-handle"></div>
+<div class="tw-title" id="tw-preview-title">Page Title</div>
+<div class="tw-desc" id="tw-preview-desc">Page description</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="output-section">
+<div class="output-header">
+<h3>Generated Meta Tags</h3>
+<button onclick="copyTags()">📋 Copy</button>
+</div>
+<div class="output-box" id="output"></div>
+<div class="export-bar">
+<button onclick="copyTags()">Copy All</button>
+<button onclick="exportJSON()">Export JSON</button>
+<button onclick="exportFullHTML()">Full HTML Template</button>
+<button onclick="shareURL()">Share URL</button>
+</div>
+</div>
+</div>
+<footer>Meta Tag Forge — zero dependencies, zero tracking, works offline</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+function getDomain(url){try{return new URL(url).hostname}catch{return'example.com'}}
+
+function update(){
+  const d={
+    title:$('title').value,description:$('description').value,
+    canonical:$('canonical').value,lang:$('lang').value,
+    robots:$('robots').value,author:$('author').value,
+    keywords:$('keywords').value,
+    og_type:$('og_type').value,og_title:$('og_title').value,
+    og_description:$('og_description').value,og_url:$('og_url').value,
+    og_image:$('og_image').value,og_img_width:$('og_img_width').value,
+    og_img_height:$('og_img_height').value,og_site_name:$('og_site_name').value,
+    og_locale:$('og_locale').value,
+    tw_card:$('tw_card').value,tw_title:$('tw_title').value,
+    tw_description:$('tw_description').value,tw_image:$('tw_image').value,
+    tw_site:$('tw_site').value,tw_creator:$('tw_creator').value,
+    viewport:$('viewport').value,charset:$('charset').value,
+    theme_color:$('theme_color').value,bg_color:$('bg_color').value,
+    favicon:$('favicon').value,apple_icon:$('apple_icon').value,
+    csp:$('csp').value,xua:$('xua').value
+  };
+
+  // Counts
+  const tc=$('title-count'),dc=$('desc-count');
+  tc.textContent=d.title.length+'/60 recommended';
+  tc.className='count'+(d.title.length>70?' over':d.title.length>60?' warn':'');
+  dc.textContent=d.description.length+'/155 recommended';
+  dc.className='count'+(d.description.length>300?' over':d.description.length>155?' warn':'');
+
+  // Build tags
+  let tags=[];
+  tags.push(`<meta charset="${d.charset}">`);
+  tags.push(`<meta name="viewport" content="${d.viewport}">`);
+  if(d.title)tags.push(`<title>${d.title}</title>`);
+  if(d.description)tags.push(`<meta name="description" content="${d.description}">`);
+  if(d.robots!=='index, follow')tags.push(`<meta name="robots" content="${d.robots}">`);
+  if(d.author)tags.push(`<meta name="author" content="${d.author}">`);
+  if(d.keywords)tags.push(`<meta name="keywords" content="${d.keywords}">`);
+  if(d.canonical)tags.push(`<link rel="canonical" href="${d.canonical}">`);
+
+  // OG
+  const ogT=d.og_title||d.title,ogD=d.og_description||d.description,ogU=d.og_url||d.canonical;
+  tags.push('');
+  tags.push('<!-- Open Graph -->');
+  tags.push(`<meta property="og:type" content="${d.og_type}">`);
+  if(ogT)tags.push(`<meta property="og:title" content="${ogT}">`);
+  if(ogD)tags.push(`<meta property="og:description" content="${ogD}">`);
+  if(ogU)tags.push(`<meta property="og:url" content="${ogU}">`);
+  if(d.og_image){tags.push(`<meta property="og:image" content="${d.og_image}">`);if(d.og_img_width)tags.push(`<meta property="og:image:width" content="${d.og_img_width}">`);if(d.og_img_height)tags.push(`<meta property="og:image:height" content="${d.og_img_height}">`);}
+  if(d.og_site_name)tags.push(`<meta property="og:site_name" content="${d.og_site_name}">`);
+  tags.push(`<meta property="og:locale" content="${d.og_locale}">`);
+
+  // Twitter
+  const twT=d.tw_title||ogT,twD=d.tw_description||ogD,twImg=d.tw_image||d.og_image;
+  tags.push('');
+  tags.push('<!-- Twitter Card -->');
+  tags.push(`<meta name="twitter:card" content="${d.tw_card}">`);
+  if(twT)tags.push(`<meta name="twitter:title" content="${twT}">`);
+  if(twD)tags.push(`<meta name="twitter:description" content="${twD}">`);
+  if(twImg)tags.push(`<meta name="twitter:image" content="${twImg}">`);
+  if(d.tw_site)tags.push(`<meta name="twitter:site" content="${d.tw_site}">`);
+  if(d.tw_creator)tags.push(`<meta name="twitter:creator" content="${d.tw_creator}">`);
+
+  // Technical
+  tags.push('');
+  tags.push('<!-- Technical -->');
+  tags.push(`<meta name="theme-color" content="${d.theme_color}">`);
+  if(d.bg_color!=='#0f1117')tags.push(`<meta name="background-color" content="${d.bg_color}">`);
+  if(d.favicon)tags.push(`<link rel="icon" href="${d.favicon}">`);
+  if(d.apple_icon)tags.push(`<link rel="apple-touch-icon" href="${d.apple_icon}">`);
+  if(d.xua)tags.push(`<meta http-equiv="X-UA-Compatible" content="${d.xua}">`);
+  if(d.csp==='basic')tags.push(`<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:">`);
+  if(d.csp==='strict')tags.push(`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'">`);
+
+  $('output').textContent=tags.join('\n');
+
+  // Previews
+  $('serp-title').textContent=d.title||'Page Title';
+  $('serp-url').textContent=d.canonical||'https://example.com';
+  $('serp-desc').textContent=d.description||'Page description will appear here...';
+  
+  const domain=getDomain(d.og_url||d.canonical);
+  $('og-preview-domain').textContent=d.og_site_name?d.og_site_name.toUpperCase()+' · '+domain:domain;
+  $('og-preview-title').textContent=ogT||'Page Title';
+  $('og-preview-desc').textContent=ogD||'Page description';
+  const ogImgEl=$('og-preview-img');
+  if(d.og_image){ogImgEl.style.background=`url(${d.og_image}) center/cover`;ogImgEl.textContent='';}else{ogImgEl.style.background='#27272a';ogImgEl.textContent='No image set';}
+  
+  $('tw-preview-title').textContent=twT||'Page Title';
+  $('tw-preview-desc').textContent=twD||'Page description';
+  $('tw-preview-handle').textContent=d.tw_site||'';
+  const twImgEl=$('tw-preview-img');
+  if(twImg){twImgEl.style.background=`url(${twImg}) center/cover`;twImgEl.textContent='';}else{twImgEl.style.background='#27272a';twImgEl.textContent='No image set';}
+}
+
+function copyTags(){
+  navigator.clipboard.writeText($('output').textContent).then(()=>{
+    const b=document.querySelector('.output-header button');
+    b.textContent='✅ Copied!';setTimeout(()=>b.textContent='📋 Copy',1500);
+  });
+}
+
+function exportJSON(){
+  const data={
+    title:$('title').value,description:$('description').value,
+    canonical:$('canonical').value,robots:$('robots').value,
+    og:{type:$('og_type').value,title:$('og_title').value,description:$('og_description').value,url:$('og_url').value,image:$('og_image').value,site_name:$('og_site_name').value,locale:$('og_locale').value},
+    twitter:{card:$('tw_card').value,title:$('tw_title').value,description:$('tw_description').value,image:$('tw_image').value,site:$('tw_site').value,creator:$('tw_creator').value}
+  };
+  navigator.clipboard.writeText(JSON.stringify(data,null,2)).then(()=>alert('JSON copied!'));
+}
+
+function exportFullHTML(){
+  const html=`<!DOCTYPE html>\n<html lang="${$('lang').value}">\n<head>\n${$('output').textContent}\n</head>\n<body>\n  <h1>${$('title').value||'Hello World'}</h1>\n</body>\n</html>`;
+  navigator.clipboard.writeText(html).then(()=>alert('Full HTML template copied!'));
+}
+
+function shareURL(){
+  const p=new URLSearchParams();
+  ['title','description','canonical','og_image','og_type','tw_card','tw_site'].forEach(k=>{const v=$(k)?.value||$('og_'+k)?.value;if(v)p.set(k,v);});
+  const url=location.origin+location.pathname+'?'+p.toString();
+  navigator.clipboard.writeText(url).then(()=>alert('Share URL copied!'));
+}
+
+// Load from URL params
+const params=new URLSearchParams(location.search);
+['title','description','canonical','og_image'].forEach(k=>{if(params.has(k)){const el=$(k);if(el)el.value=params.get(k);}});
+if(params.has('og_image'))$('og_image').value=params.get('og_image');
+if(params.has('og_type'))$('og_type').value=params.get('og_type');
+if(params.has('tw_card'))$('tw_card').value=params.get('tw_card');
+if(params.has('tw_site'))$('tw_site').value=params.get('tw_site');
+
+// Tabs
+document.querySelectorAll('.tab').forEach(t=>{
+  t.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    $('panel-'+t.dataset.tab).classList.add('active');
+  };
+});
+
+update();
+</script>
+</body>
+</html>
